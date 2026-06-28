@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manojna Angara — AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b0918;
+  --navy2:#120f24;
+  --navy3:#1a1630;
+  --navy4:#221e3a;
+  --gold:#d4ae50;
+  --gold2:#eacc72;
+  --gold3:#c8a040;
+  --ivory:#f8f4ec;
+  --ivory2:#e8e0cc;
+  --ivory3:#cec6b4;
+  --indigo:#7c74e8;
+  --indigo2:#5a52c0;
+  --border:rgba(201,168,76,0.15);
+  --border2:rgba(201,168,76,0.08);
+  --radius:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--ivory);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--gold3);border-radius:2px}
+
+/* ── NAV ── */
+.sidenav{position:fixed;left:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.5rem;z-index:100}
+.sidenav a{display:block;width:6px;height:6px;border-radius:50%;background:var(--ivory3);transition:all .3s;text-decoration:none;position:relative}
+.sidenav a.active{background:var(--gold);transform:scale(1.5)}
+.sidenav a:hover{background:var(--gold2)}
+.sidenav a span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory3);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.sidenav a:hover span,.sidenav a.active span{opacity:1;color:var(--gold)}
+
+/* ── EDIT BAR ── */
+.editbar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;gap:10px;padding:10px 2rem;background:rgba(11,9,24,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border2);font-size:12px;color:var(--ivory3)}
+.editbar .dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.etoggle{margin-left:auto;padding:6px 18px;font-size:11px;font-weight:500;letter-spacing:.06em;border-radius:20px;border:1px solid var(--gold3);background:transparent;color:var(--gold);cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;text-transform:uppercase}
+.etoggle:hover{background:var(--gold);color:var(--navy)}
+
+/* ── WRAP ── */
+.wrap{max-width:900px;margin:0 auto;padding:5rem 2rem 6rem 5rem}
+@media(max-width:700px){.wrap{padding:4rem 1.5rem 4rem 1.5rem}.sidenav{display:none}}
+
+/* ── HERO ── */
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0 5rem;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:-2rem;right:-2rem;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.hero-line{width:40px;height:1px;background:var(--gold)}
+.hero-eyebrow span{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hname{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,100px);font-weight:300;line-height:.95;color:var(--ivory);letter-spacing:-2px;margin-bottom:1.5rem}
+.hname em{font-style:italic;color:var(--gold)}
+.htitle{font-size:14px;font-weight:400;color:var(--ivory);letter-spacing:.04em;margin-bottom:2rem;line-height:1.7;max-width:520px}
+.hbio{font-size:13.5px;line-height:1.85;color:var(--ivory2);max-width:540px;margin-bottom:2.5rem}
+.hlinks{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem}
+.hl{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--ivory2);text-decoration:none;padding:8px 18px;border:1px solid var(--border);border-radius:20px;transition:all .25s;text-transform:uppercase}
+.hl:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06)}
+.brow{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.bi{background:rgba(124,116,232,0.12);color:var(--indigo);border:1px solid rgba(124,116,232,0.2)}
+.bg{background:rgba(74,222,128,0.08);color:#4ade80;border:1px solid rgba(74,222,128,0.2)}
+.bw{background:rgba(201,168,76,0.08);color:var(--gold);border:1px solid var(--border)}
+
+/* ── METRICS ── */
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-top:3rem}
+.met{background:var(--navy2);padding:1.5rem;text-align:center}
+.mnum{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold);line-height:1}
+.mlbl{font-size:10px;color:var(--ivory2);margin-top:5px;letter-spacing:.07em;text-transform:uppercase}
+
+/* ── SECTION ── */
+.section{padding:5rem 0;position:relative}
+.section::after{content:'';position:absolute;bottom:0;left:-2rem;right:-2rem;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+.section:last-child::after{display:none}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
+.sec-num{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold3);font-style:italic}
+.sec-title{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory)}
+.sec-rule{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);margin-left:.5rem}
+
+/* ── EXPERIENCE ── */
+.exp-list{display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:120px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border2);position:relative}
+.exp-item:last-child{border-bottom:none}
+.exp-left{text-align:right}
+.exp-date{font-size:11px;color:var(--gold3);font-weight:500;letter-spacing:.04em;margin-bottom:4px}
+.exp-company{font-size:12px;color:var(--ivory2)}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ivory);margin-bottom:6px;line-height:1.2}
+.exp-dot-line{position:absolute;left:120px;top:0;bottom:0;width:1px;background:var(--border2)}
+.exp-dot-line::before{content:'';position:absolute;top:2.5rem;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:2px solid var(--navy2)}
+
+/* ── PROJECTS ── */
+.proj-featured{background:var(--navy2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1rem;position:relative;overflow:hidden;transition:all .3s}
+.proj-featured::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.proj-featured:hover{border-color:rgba(201,168,76,0.4);background:var(--navy3)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr}}
+.proj-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden;transition:all .3s}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--indigo2),transparent);opacity:0;transition:opacity .3s}
+.proj-card:hover{border-color:rgba(124,116,232,0.3);background:var(--navy3)}
+.proj-card:hover::before{opacity:1}
+.proj-src-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.proj-src{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.ps-p{color:var(--gold);border:1px solid var(--border);background:rgba(201,168,76,0.06)}
+.ps-b{color:var(--indigo);border:1px solid rgba(124,116,232,0.2);background:rgba(124,116,232,0.06)}
+.ps-j{color:#a78bfa;border:1px solid rgba(167,139,250,0.2);background:rgba(167,139,250,0.06)}
+.proj-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ivory);margin-bottom:.625rem;line-height:1.25}
+.proj-name-lg{font-size:24px}
+.proj-desc{font-size:12.5px;color:var(--ivory2);line-height:1.7;margin-bottom:1rem}
+.ptags{display:flex;flex-wrap:wrap;gap:4px}
+.pt{font-size:10px;padding:2px 8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:20px;color:var(--ivory)}
+
+/* ── RESEARCH ── */
+.research-card{position:relative;padding:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--navy2);overflow:hidden}
+.research-card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--indigo2))}
+.res-eyebrow{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:.875rem}
+.res-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ivory);line-height:1.3;margin-bottom:.5rem}
+.res-sub{font-size:12px;color:var(--ivory3);margin-bottom:1.25rem;font-style:italic}
+.res-desc{font-size:13px;color:var(--ivory2);line-height:1.8}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.875rem}
+@media(max-width:560px){.skills-grid{grid-template-columns:1fr 1fr}}
+.skill-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.25rem}
+.sk-name{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:4px}
+.sk-pill{font-size:11px;padding:3px 9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:20px;color:var(--ivory)}
+
+/* ── EDUCATION ── */
+.edu-item{display:grid;grid-template-columns:90px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border2);position:relative}
+.edu-item:last-child{border-bottom:none}
+.edu-year{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold3);text-align:right;line-height:1;padding-top:4px}
+.edu-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ivory);margin-bottom:4px}
+.edu-school{font-size:12px;color:var(--gold);font-weight:500;margin-bottom:5px}
+.edu-note{font-size:12px;color:var(--ivory2);line-height:1.6}
+.edu-divider{position:absolute;left:90px;top:0;bottom:0;width:1px;background:var(--border2)}
+.edu-divider::before{content:'';position:absolute;top:2.2rem;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold3);border:2px solid var(--navy)}
+
+/* ── LEADERSHIP ── */
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+@media(max-width:580px){.lead-grid{grid-template-columns:1fr}}
+.lead-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.25rem 1.375rem;display:flex;gap:.875rem;transition:all .25s}
+.lead-card:hover{border-color:var(--border);background:var(--navy3)}
+.lead-icon{font-size:18px;flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,0.07);border:1px solid var(--border);border-radius:8px}
+.lead-title{font-size:12.5px;font-weight:600;color:var(--ivory);margin-bottom:3px;line-height:1.3}
+.lead-desc{font-size:11.5px;color:var(--ivory2);line-height:1.55}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+@media(max-width:520px){.contact-grid{grid-template-columns:1fr}}
+.contact-item{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.125rem 1.375rem}
+.contact-label{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold3);margin-bottom:5px}
+.contact-val{font-size:13px;color:var(--ivory);font-weight:400}
+.contact-val a{color:var(--indigo);text-decoration:none}
+.contact-val a:hover{color:var(--gold)}
+.auth-card{background:rgba(201,168,76,0.04);border:1px solid var(--border);border-radius:var(--radius);padding:1.375rem 1.5rem;grid-column:1/-1}
+.auth-title{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.875rem}
+.auth-pills{display:flex;flex-wrap:wrap;gap:6px}
+.auth-pill{font-size:11px;padding:4px 12px;background:rgba(201,168,76,0.08);border:1px solid var(--border);border-radius:20px;color:var(--ivory)}
+
+/* ── FOOTER ── */
+.footer{padding:3rem 0 0;text-align:center;font-size:11px;color:var(--ivory3);letter-spacing:.05em}
+.footer span{color:var(--gold3)}
+
+/* ── EDIT ── */
+[contenteditable=true]{outline:1px solid rgba(201,168,76,0.5);border-radius:3px;padding:0 2px;cursor:text}
+[contenteditable=true]:focus{outline:1.5px solid var(--gold);background:rgba(201,168,76,0.06)}
+.del{display:none;position:absolute;top:12px;right:12px;padding:3px 9px;font-size:10px;border:1px solid rgba(248,113,113,0.4);border-radius:8px;background:rgba(11,9,24,0.9);color:#f87171;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;z-index:10;letter-spacing:.04em}
+.del:hover{background:rgba(239,68,68,0.1)}
+.addbtn{display:none;width:100%;margin-top:12px;padding:9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed rgba(201,168,76,0.2);border-radius:var(--radius);background:transparent;color:var(--ivory3);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.addbtn:hover{border-color:var(--gold3);color:var(--gold)}
+.editing .del{display:block}
+.editing .addbtn{display:block}
+.savebar{display:none;text-align:center;font-size:12px;color:var(--gold);background:rgba(201,168,76,0.07);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-top:1.5rem;letter-spacing:.04em}
+
+/* ── ANIMATIONS ── */
+.fade{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.fade.visible{opacity:1;transform:none}
+.fade-delay{transition-delay:.15s}
+</style>
+</head>
+<body>
+
+<div class="editbar">
+  <span class="dot"></span>
+  <span id="estatus">Portfolio — Manojna Angara</span>
+  <button class="etoggle" id="ebtn" onclick="toggleEdit()">✎ Edit</button>
+</div>
+
+<nav class="sidenav" id="sidenav">
+  <a href="#hero" class="active"><span>Home</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#projects"><span>Projects</span></a>
+  <a href="#research"><span>Research</span></a>
+  <a href="#skills"><span>Skills</span></a>
+  <a href="#education"><span>Education</span></a>
+  <a href="#leadership"><span>Leadership</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero fade" id="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-line"></div>
+    <span>AI / ML Engineer</span>
+  </div>
+  <h1 class="hname" contenteditable="false">Mano<em>jna</em><br>Angara</h1>
+  <div class="htitle" contenteditable="false">Agentic AI &nbsp;·&nbsp; RAG Pipelines &nbsp;·&nbsp; Autonomous Systems &nbsp;·&nbsp; Denver, CO</div>
+  <div class="hbio" contenteditable="false">Building production-grade multi-agent systems, RAG pipelines, and LLM-powered APIs. Deep expertise in LangGraph, LangChain, Azure OpenAI, and vector databases. Former IBM application developer turned agentic AI engineer — bringing rigorous software engineering discipline to cutting-edge AI architecture.</div>
+  <div class="hlinks">
+    <a class="hl" href="https://linkedin.com/in/manojna-a-193697399" target="_blank">↗ LinkedIn</a>
+    <a class="hl" href="mailto:your@email.com" contenteditable="false">✉ your@email.com</a>
+    <a class="hl" href="https://github.com/manojna" target="_blank" contenteditable="false">⌥ GitHub</a>
+  </div>
+  <div class="brow">
+    <span class="badge bg">Open to work</span>
+    <span class="badge bw">W-2 · E-Verify</span>
+    <span class="badge bi">Denver, Colorado</span>
+  </div>
+  <div class="metrics-row">
+    <div class="met"><div class="mnum">3+</div><div class="mlbl">Years experience</div></div>
+    <div class="met"><div class="mnum">3.89</div><div class="mlbl">MS GPA / 4.0</div></div>
+    <div class="met"><div class="mnum">3.25</div><div class="mlbl">B.Tech GPA / 4.0</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section fade" id="experience">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <span class="sec-title">Experience</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="exp-list" id="explist">
+    <div class="exp-item" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="exp-left">
+        <div class="exp-date" contenteditable="false">2024 – 2025</div>
+        <div class="exp-company" contenteditable="false">Neon · Remote</div>
+      </div>
+      <div class="exp-dot-line"></div>
+      <div>
+        <div class="exp-title" contenteditable="false">AI Engineer — Contract</div>
+      </div>
+    </div>
+    <div class="exp-item" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="exp-left">
+        <div class="exp-date" contenteditable="false">2022 – 2023</div>
+        <div class="exp-company" contenteditable="false">IBM · India</div>
+      </div>
+      <div class="exp-dot-line"></div>
+      <div>
+        <div class="exp-title" contenteditable="false">Application Developer</div>
+      </div>
+    </div>
+  </div>
+  <button class="addbtn" onclick="addExp()">+ Add experience</button>
+</section>
+
+<!-- PROJECTS -->
+<section class="section fade" id="projects">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-title">Projects</span>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="proj-featured" style="position:relative;margin-bottom:1rem">
+    <button class="del" onclick="delItem(this)">✕</button>
+    <div class="proj-src-row"><span class="proj-src ps-p">Featured — Portfolio</span></div>
+    <div class="proj-name proj-name-lg" contenteditable="false">Multi-agent supply chain AI system</div>
+    <div class="proj-desc" contenteditable="false">Four specialist agents — Demand, Inventory, Procurement, Delivery — orchestrated in LangGraph with typed Pydantic state models and structured handoffs. Real human-in-the-loop approval via LangGraph interrupt(). Dual SQLite + JSON backend with auto-detection dispatcher. Explainability layer generates plain-English audit reports per agent decision. Runs fully offline with deterministic fallback; Claude-powered reasoning via API key. Evaluation harness verifies correctness end to end.</div>
+    <div class="ptags"><span class="pt">LangGraph</span><span class="pt">Python</span><span class="pt">SQLite</span><span class="pt">Pydantic</span><span class="pt">LangSmith</span><span class="pt">Human-in-the-loop</span><span class="pt">Multi-agent</span></div>
+  </div>
+
+  <div class="proj-grid" id="projlist">
+    <div class="proj-card" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="proj-src-row"><span class="proj-src ps-b">BGSU</span></div>
+      <div class="proj-name" contenteditable="false">RAG-based GitHub bot detection</div>
+      <div class="proj-desc" contenteditable="false">Multi-modal bot detection combining RAG knowledge retrieval with ensemble ML. Markov chains + LSTM + Random Forest + Gradient Boosting pipeline. Achieved 91.7% accuracy across GitHub activity patterns.</div>
+      <div class="ptags"><span class="pt">RAG</span><span class="pt">LSTM</span><span class="pt">Random Forest</span><span class="pt">91.7% acc.</span></div>
+    </div>
+    <div class="proj-card" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="proj-src-row"><span class="proj-src ps-b">BGSU</span></div>
+      <div class="proj-name" contenteditable="false">Traffic sign recognition — CNN</div>
+      <div class="proj-desc" contenteditable="false">CNN in TensorFlow on German Traffic Sign Benchmark (GTSRB). 96% classification accuracy across 43 classes via data augmentation, dropout, and batch normalization.</div>
+      <div class="ptags"><span class="pt">TensorFlow</span><span class="pt">CNN</span><span class="pt">96% acc.</span><span class="pt">GTSRB</span></div>
+    </div>
+    <div class="proj-card" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="proj-src-row"><span class="proj-src ps-b">BGSU</span></div>
+      <div class="proj-name" contenteditable="false">Predictive analytics — health and education</div>
+      <div class="proj-desc" contenteditable="false">Comparative study: Logistic Regression, Random Forest, ANN, XGBoost, AdaBoost on real-world datasets. Feature engineering, tuning, and cross-validation benchmarking.</div>
+      <div class="ptags"><span class="pt">XGBoost</span><span class="pt">AdaBoost</span><span class="pt">ANN</span><span class="pt">Scikit-learn</span></div>
+    </div>
+    <div class="proj-card" style="position:relative">
+      <button class="del" onclick="delItem(this)">✕</button>
+      <div class="proj-src-row"><span class="proj-src ps-j">JNTUK</span></div>
+      <div class="proj-name" contenteditable="false">College management system</div>
+      <div class="proj-desc" contenteditable="false">Full-stack application automating college operations — attendance, exams, performance, library, admissions — across all roles: Principal, HOD, Teachers, Students.</div>
+      <div class="ptags"><span class="pt">C++</span><span class="pt">Full Stack</span><span class="pt">RBAC</span><span class="pt">Database</span></div>
+    </div>
+  </div>
+  <button class="addbtn" onclick="addProj()">+ Add project</button>
+</section>
+
+<!-- RESEARCH -->
+<section class="section fade" id="research">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-title">Research</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="research-card">
+    <div class="res-eyebrow">Conceptual research · Bowling Green State University · Unpublished · Extended research ongoing</div>
+    <div class="res-title" contenteditable="false">Smart monitoring systems with Dynamic Calibration Layer (DCL) for autonomous vehicles</div>
+    <div class="res-sub" contenteditable="false">A collaborating researcher is conducting extended work building on this foundation</div>
+    <div class="res-desc" contenteditable="false">Proposed a Dynamic Calibration Layer (DCL) embedded in autonomous vehicle smart monitoring systems to enable adaptive control, predictive decision-making, and real-time obstacle avoidance. Research addresses four core questions: adaptive control replacing driver judgment in difficult situations; Predictive AI filling sensor data gaps for safe operation; AI-driven adaptability improving obstacle detection response time; and Software-Defined Vehicles (SDVs) enabling flexible real-time control updates. Technologies: 5G/6G, V2X/V2V/V2I, edge analytics, and Predictive AI for dynamic calibration and data validation.</div>
+    <div class="ptags" style="margin-top:1.25rem"><span class="pt">Autonomous Vehicles</span><span class="pt">Dynamic Calibration Layer</span><span class="pt">Predictive AI</span><span class="pt">SDV</span><span class="pt">V2X / V2V / V2I</span><span class="pt">5G / 6G</span><span class="pt">Edge Analytics</span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section fade" id="skills">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <span class="sec-title">Skills &amp; tech stack</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="sk-name">Agentic AI</div><div class="sk-pills"><span class="sk-pill">LangGraph</span><span class="sk-pill">LangChain</span><span class="sk-pill">CrewAI</span><span class="sk-pill">MCP</span><span class="sk-pill">AutoGen</span><span class="sk-pill">Prompt Engineering</span></div></div>
+    <div class="skill-card"><div class="sk-name">Vector / RAG</div><div class="sk-pills"><span class="sk-pill">FAISS</span><span class="sk-pill">Pinecone</span><span class="sk-pill">pgvector</span><span class="sk-pill">HNSW</span><span class="sk-pill">Chroma</span><span class="sk-pill">Weaviate</span><span class="sk-pill">Qdrant</span></div></div>
+    <div class="skill-card"><div class="sk-name">LLM / Cloud</div><div class="sk-pills"><span class="sk-pill">Azure OpenAI</span><span class="sk-pill">GPT-4</span><span class="sk-pill">Claude</span><span class="sk-pill">AWS</span><span class="sk-pill">FastAPI</span><span class="sk-pill">Flask</span><span class="sk-pill">REST APIs</span></div></div>
+    <div class="skill-card"><div class="sk-name">ML / Deep Learning</div><div class="sk-pills"><span class="sk-pill">PyTorch</span><span class="sk-pill">TensorFlow</span><span class="sk-pill">XGBoost</span><span class="sk-pill">AdaBoost</span><span class="sk-pill">Scikit-learn</span><span class="sk-pill">Hugging Face</span><span class="sk-pill">LSTM</span><span class="sk-pill">CNN</span></div></div>
+    <div class="skill-card"><div class="sk-name">Data / MLOps</div><div class="sk-pills"><span class="sk-pill">Pandas</span><span class="sk-pill">NumPy</span><span class="sk-pill">PySpark</span><span class="sk-pill">Databricks</span><span class="sk-pill">MLflow</span><span class="sk-pill">LangSmith</span><span class="sk-pill">Docker</span><span class="sk-pill">Git</span></div></div>
+    <div class="skill-card"><div class="sk-name">Databases</div><div class="sk-pills"><span class="sk-pill">PostgreSQL</span><span class="sk-pill">SQLite</span><span class="sk-pill">SQL</span><span class="sk-pill">Neon Serverless</span><span class="sk-pill">MongoDB</span></div></div>
+    <div class="skill-card"><div class="sk-name">Languages</div><div class="sk-pills"><span class="sk-pill">Python</span><span class="sk-pill">TypeScript</span><span class="sk-pill">C++</span><span class="sk-pill">C#</span><span class="sk-pill">Java</span><span class="sk-pill">SQL</span></div></div>
+    <div class="skill-card"><div class="sk-name">Certifications</div><div class="sk-pills"><span class="sk-pill">AWS Cloud Practitioner</span></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section fade" id="education">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <span class="sec-title">Education</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div id="edulist">
+    <div class="edu-item" style="position:relative">
+      <button class="del" onclick="delItem(this)" style="top:0;right:0">✕</button>
+      <div class="edu-year" contenteditable="false">2025</div>
+      <div class="edu-divider"></div>
+      <div>
+        <div class="edu-title" contenteditable="false">MS, Computer Software Engineering</div>
+        <div class="edu-school" contenteditable="false">Bowling Green State University · Ohio</div>
+        <div class="edu-note" contenteditable="false">GPA 3.89 / 4.0 &nbsp;·&nbsp; AI/ML systems, agentic architectures, software engineering</div>
+      </div>
+    </div>
+    <div class="edu-item" style="position:relative">
+      <button class="del" onclick="delItem(this)" style="top:0;right:0">✕</button>
+      <div class="edu-year" contenteditable="false">2021</div>
+      <div class="edu-divider"></div>
+      <div>
+        <div class="edu-title" contenteditable="false">B.Tech, Computer Science and Engineering</div>
+        <div class="edu-school" contenteditable="false">JNTUK · Andhra Pradesh, India</div>
+        <div class="edu-note" contenteditable="false">GPA 8.12 / 10 &nbsp;(equiv. 3.25 / 4.0) &nbsp;·&nbsp; Final year: College Management System</div>
+      </div>
+    </div>
+  </div>
+  <button class="addbtn" onclick="addEdu()">+ Add education</button>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section fade" id="leadership">
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <span class="sec-title">Leadership &amp; achievements</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="lead-grid">
+    <div class="lead-card"><div class="lead-icon">👥</div><div><div class="lead-title" contenteditable="false">VP, Technical Fest — JNTUK</div><div class="lead-desc" contenteditable="false">Led 200+ student organizers across hackathons, paper presentations, poster sessions, and workshops.</div></div></div>
+    <div class="lead-card"><div class="lead-icon">🛡</div><div><div class="lead-title" contenteditable="false">Ethical Hacking Workshop — Lead coordinator</div><div class="lead-desc" contenteditable="false">Organized inter-college workshop attended by 500+ students from multiple institutions.</div></div></div>
+    <div class="lead-card"><div class="lead-icon">⭐</div><div><div class="lead-title" contenteditable="false">School Pupil Leader — elected twice</div><div class="lead-desc" contenteditable="false">Elected student body president in grade 6, then again in grades 9 and 10 across three separate elections.</div></div></div>
+    <div class="lead-card"><div class="lead-icon">📋</div><div><div class="lead-title" contenteditable="false">Class Representative — 2 consecutive years</div><div class="lead-desc" contenteditable="false">Bridged faculty and 60+ students. Coordinated schedules and peer-learning sessions at JNTUK.</div></div></div>
+    <div class="lead-card"><div class="lead-icon">📚</div><div><div class="lead-title" contenteditable="false">Peer tutor — Data Structures and Algorithms</div><div class="lead-desc" contenteditable="false">Mentored classmates in OOP, concurrency, algorithmic thinking, and system design.</div></div></div>
+    <div class="lead-card"><div class="lead-icon">🏃</div><div><div class="lead-title" contenteditable="false">State-level athlete</div><div class="lead-desc" contenteditable="false">Competed at state level in sports during school years — discipline and high performance from an early age.</div></div></div>
+    <div class="lead-card" style="grid-column:1/-1"><div class="lead-icon">🏅</div><div><div class="lead-title" contenteditable="false">AWS Certified Cloud Practitioner</div><div class="lead-desc" contenteditable="false">Certified in AWS fundamentals, cloud architecture, core services, security, and pricing models.</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section fade" id="contact">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <span class="sec-title">Contact &amp; authorization</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item"><div class="contact-label">Location</div><div class="contact-val" contenteditable="false">Denver, Colorado</div></div>
+    <div class="contact-item"><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:your@email.com" contenteditable="false">your@email.com</a></div></div>
+    <div class="contact-item"><div class="contact-label">LinkedIn</div><div class="contact-val"><a href="https://linkedin.com/in/manojna-a-193697399" target="_blank">linkedin.com/in/manojna-a-193697399</a></div></div>
+    <div class="contact-item"><div class="contact-label">GitHub</div><div class="contact-val"><a href="https://github.com/manojna" target="_blank" contenteditable="false">github.com/manojna</a></div></div>
+    <div class="auth-card">
+      <div class="auth-title">Work authorization</div>
+      <div class="auth-pills">
+        <span class="auth-pill">W-2 eligible</span>
+        <span class="auth-pill">E-Verify</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">Manojna Angara &nbsp;·&nbsp; <span>AI/ML Engineer</span> &nbsp;·&nbsp; Denver, CO</div>
+<div class="savebar" id="savebar">✓ Changes saved — save the file to keep them permanently</div>
+
+</div>
+
+<script>
+let ed=false;
+function toggleEdit(){
+  ed=!ed;
+  const btn=document.getElementById('ebtn');
+  const st=document.getElementById('estatus');
+  const sb=document.getElementById('savebar');
+  if(ed){
+    document.body.classList.add('editing');
+    btn.textContent='✓ Done';
+    st.textContent='Edit mode — click any text to change it';
+    sb.style.display='none';
+    document.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','true'));
+  } else {
+    document.body.classList.remove('editing');
+    btn.textContent='✎ Edit';
+    st.textContent='Portfolio — Manojna Angara';
+    document.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));
+    sb.style.display='block';
+    setTimeout(()=>{sb.style.display='none';},3000);
+  }
+}
+function delItem(btn){
+  if(!ed)return;
+  const p=btn.closest('.exp-item,.proj-card,.proj-featured,.edu-item,.lead-card');
+  if(p)p.remove();
+}
+function addExp(){
+  const l=document.getElementById('explist');
+  const d=document.createElement('div');
+  d.className='exp-item';d.style.position='relative';
+  d.innerHTML='<button class="del" onclick="delItem(this)">✕</button><div class="exp-left"><div class="exp-date" contenteditable="true">Year</div><div class="exp-company" contenteditable="true">Company</div></div><div class="exp-dot-line"></div><div><div class="exp-title" contenteditable="true">Role title</div></div>';
+  l.appendChild(d);
+}
+function addProj(){
+  const l=document.getElementById('projlist');
+  const d=document.createElement('div');
+  d.className='proj-card';d.style.position='relative';
+  d.innerHTML='<button class="del" onclick="delItem(this)">✕</button><div class="proj-src-row"><span class="proj-src ps-b" contenteditable="true">Source</span></div><div class="proj-name" contenteditable="true">Project name</div><div class="proj-desc" contenteditable="true">What you built, why it matters, key results.</div><div class="ptags"><span class="pt" contenteditable="true">Tech</span></div>';
+  l.appendChild(d);
+}
+function addEdu(){
+  const l=document.getElementById('edulist');
+  const d=document.createElement('div');
+  d.className='edu-item';d.style.position='relative';
+  d.innerHTML='<button class="del" onclick="delItem(this)" style="top:0;right:0">✕</button><div class="edu-year" contenteditable="true">Year</div><div class="edu-divider"></div><div><div class="edu-title" contenteditable="true">Degree</div><div class="edu-school" contenteditable="true">University · Location</div><div class="edu-note" contenteditable="true">GPA and notes.</div></div>';
+  l.appendChild(d);
+}
+// Fade in on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+// Side nav active state
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.sidenav a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)cur=s.id;});
+  navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+});
+</script>
+</body>
+</html>
